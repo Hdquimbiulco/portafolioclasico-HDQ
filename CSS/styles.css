@@ -1,0 +1,1136 @@
+/* Variables CSS globales y estilos generales  */
+
+:root {
+  --primario: #ffc107;
+  --secundario: #0097a7;
+  --blanco: #ffffff;
+  --oscuro: #212121;
+  --gris: #757575;
+  --color-texto: #333333;
+  --grisClaro:  #73858b; /* Opción 2: Azul niebla claro — light mode */
+  --texto-contenido: #2c2c2c; /* Nuevo color para textos de contenido */
+  --texto-claro0: #e0e0e0; /* Nuevo color para textos claros en modo oscuro */
+  --color-texto-dark: #2c2c2c; /* Nuevo color para textos en modo oscuro */
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box; /* hack para box model */
+  /* NUEVO: scroll-behavior smooth activa la animación suave al navegar
+     entre secciones desde el nav. Reemplaza al scroll-snap anterior.
+     El scroll ahora es libre — no se detiene forzosamente en cada sección,
+     pero se desliza suavemente cuando usas los puntos o el nav */
+  scroll-behavior: smooth;
+}
+
+ 
+
+
+/* ── Botón Dark Mode ── */
+
+/* El header necesita position relative para que el botón
+   se pueda posicionar en la esquina con position absolute */
+header {
+  position: relative;
+}
+
+/* Botón redondo igual al de Diego, posicionado en la esquina superior derecha */
+.btn-darkmode {
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%); /* Centra verticalmente respecto al header */
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;           /* Forma circular */
+  border: none;
+  background: var(--secundario);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;             /* Oculta los íconos que salen del círculo durante la animación */
+  box-shadow: 0 0 12px 4px rgba(0, 151, 167, 0.5); /* Halo de luz en color secundario */
+  transition: box-shadow 0.3s ease;
+  z-index: 100;
+}
+
+.btn-darkmode:hover {
+  box-shadow: 0 0 18px 6px rgba(0, 151, 167, 0.7);
+}
+
+/* Ambos íconos ocupan el mismo espacio dentro del botón */
+.btn-darkmode__luna,
+.btn-darkmode__sol {
+  position: absolute;
+  width: 3.8rem;
+  height: 3.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* Ahora usamos img en vez de svg, así que apuntamos a img */
+.btn-darkmode__img {
+  width: 120%;
+  height: 120%;
+  object-fit: cover;    /* La imagen llena el espacio sin distorsionarse */
+  border-radius: 10%;   /* Imagen circular igual que el botón */
+}
+
+/* Estado por defecto (modo claro, botón tiene clase "activo"):
+   luna visible, sol oculto fuera del círculo hacia abajo */
+.btn-darkmode.activo .btn-darkmode__luna {
+  transform: translateY(0);
+  opacity: 1;
+}
+.btn-darkmode.activo .btn-darkmode__sol {
+  transform: translateY(4rem);  /* Sol fuera del círculo hacia abajo */
+  opacity: 0;
+}
+
+/* Estado modo oscuro (botón sin clase "activo"):
+   sol visible, luna fuera del círculo hacia arriba */
+.btn-darkmode:not(.activo) .btn-darkmode__luna {
+  transform: translateY(-4rem); /* Luna sale por arriba */
+  opacity: 0;
+}
+.btn-darkmode:not(.activo) .btn-darkmode__sol {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+
+/* ── Ajuste del header en móvil pequeño ──
+   En pantallas pequeñas el título ocupa dos líneas y el botón
+   absolute queda encima. Con flexbox el header separa
+   automáticamente el título del botón sin solapamiento */
+@media (max-width: 480px) {
+
+  header {
+    display: flex;
+    align-items: center;          /* Centra verticalmente título y botón */
+    justify-content: space-between; /* Título a la izquierda, botón a la derecha */
+    padding: 1rem 1.5rem;         /* Espacio interior para que no pegue a los bordes */
+  }
+
+  /* En móvil el botón ya no necesita position absolute porque
+     el flexbox del header lo posiciona automáticamente */
+  .btn-darkmode {
+    position: relative;  /* Sale del flujo absoluto */
+    top: auto;
+    right: auto;
+    transform: none;     /* Quita el translateY que ya no aplica */
+    flex-shrink: 0;      /* Evita que el botón se encoja si el título es largo */
+  }
+
+  /* Reduce el título para que quepa en una sola línea junto al botón */
+  .titulo {
+    font-size: 2.4rem;
+    text-align: left;    /* Alineado a la izquierda cuando está junto al botón */
+  }
+
+  .titulo span {
+    font-size: 1.8rem;
+  }
+
+}
+
+
+
+/* ── Variables modo oscuro ──
+   Cuando el body tiene la clase "dark", estas variables sobreescriben
+   las del :root. Todo el sitio cambia automáticamente sin tocar nada más */
+body.dark {
+  --blanco: #1a1a2e;            /* El "blanco" se vuelve azul muy oscuro */
+  --grisClaro: #16213e;         /* El gris claro se vuelve azul oscuro */
+  --oscuro: #e0e0e0;            /* El oscuro se vuelve gris claro (textos) */
+  --gris: #a0a0a0;
+  --texto-contenido: #e0e0e0;   /* Texto de "Sobre mí" y proyectos → claro */
+  --texto-claro0: #e0e0e0;      /* Textos que deben ser claros en dark mode */
+  background-image: linear-gradient(
+    to top,
+    #0f172a 0%,        /* Opción 2 dark: azul medianoche profundo */
+    #1e293b 100%
+  );
+}
+
+/* En modo oscuro, el texto del header también cambia */
+body.dark .titulo {
+  color: var(--texto-claro0);
+}
+
+/* En modo oscuro, las secciones blancas (servicios, etc.) cambian */
+body.dark .sombra {
+  background-color: #0f3460;
+}
+
+/* Títulos h2 y h3 en modo oscuro — usan texto-claro0 en vez de oscuro
+   para evitar el choque de nombres de variables que mencionaste */
+body.dark h2,
+body.dark h3 {
+  color: var(--texto-claro0);
+}
+
+/* Párrafos generales de servicios en dark mode */
+body.dark .servicio p {
+  color: var(--texto-claro0);
+}
+
+/* Fondo de las tarjetas de proyectos en dark mode */
+body.dark .proyecto {
+  background-color: #0f3460;
+}
+
+body.dark .hero-frase,
+body.dark .hero-frase cite {
+  /* En dark mode --blanco es oscuro, así que forzamos blanco real
+     usando --texto-claro0 que definimos específicamente para esto */
+  color: var(--texto-claro0);
+}
+
+body.dark .ubicacion p {
+  color: var(--texto-claro0);
+}
+
+body.dark .ubicacion svg {
+  /* El stroke del ícono SVG también necesita ser claro en dark mode */
+  stroke: var(--texto-claro0);
+}
+
+/* hack para box model */
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-size: 16px;
+  font-family: "Krub", sans-serif;
+  /* Gradiente de fondo */
+  background-image: linear-gradient(
+    to top,
+    var(--grisClaro) 5%,
+    #f6f8f9 40%      /* Opción 2: azul niebla suave hasta arriba */
+  );
+}
+
+h1 {
+  font-size: 3.8rem;
+}
+
+h2 {
+  font-size: 4rem;
+}
+
+h3 {
+  font-size: 1.8rem;
+}
+
+h1,
+h2,
+h3 {
+  text-align: center;
+}
+
+/* Utilidades */
+
+/* Utilidades que se pueden usar en general, pero sin embargo
+se aplican especialmente al boton "enviar" al final del formulario,
+.w-sm-100: aplica el 100 del tamaño en pantallas pequeñas, y en 
+min-width: 768px, vuelve a su tamaño automático (auto), al enlazarse
+con .flex y .alinear-derecha */
+
+.w-sm-100 {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .w-sm-100 {
+    width: auto;
+  }
+}
+
+.flex {
+  display: flex;
+}
+
+.alinear-derecha {
+  justify-content: flex-end;
+}
+
+.nav-bg {                                    /* Fin de Utilidades */
+  background-color: var(--secundario);  
+}
+
+
+.titulo span {
+  font-size: 2.5rem;
+}
+
+.navegacion-principal {
+  /* Flexbox ubica elementos hijos dentro de un elemento padre */
+
+  display: flex; /* Activa flexbox */
+  flex-direction: column; /* Define el eje principal (columna) */
+  align-items: center;  /* NUEVO: centra los enlaces cuando están en columna (móvil) */
+}
+
+/* Adapta el diseño a otras resoluciones de pantalla (usarlo cuando se quiere aplicar
+una propiedad allí mismo a continuación) */
+
+@media (min-width: 768px) {
+  .navegacion-principal {
+    flex-direction: row;
+
+    /* CORRECCIÓN 3: Cambiado space-between por space-evenly.
+       Al quitar los "|" del HTML, space-between dejaba los enlaces pegados a los bordes.
+       space-evenly distribuye el espacio de forma uniforme entre y alrededor de todos los enlaces */
+    justify-content: space-evenly;
+  }
+}
+
+.navegacion-principal a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 2.2rem;
+  font-weight: bold;
+  padding: 1rem;
+}
+
+.contenedor {
+  max-width: 120rem;
+  margin: 0 auto 0 auto;
+}
+
+.boton {
+  background-color: var(--secundario);
+  color: var(--blanco);
+  padding: 1rem 3rem; /* Relleno */
+  margin-top: 3rem;
+  font-size: 2rem;
+  text-decoration: none;
+  text-transform: uppercase; /* Crea mayúsculas */
+  font-weight: bold;
+  border-radius: 0.5rem; /* Bordes redondeados */
+  width: 90%;
+  text-align: center;
+  border: none;
+}
+
+/* Sombra para un contenedor, usamos herramienta externa como "box-shadow generator"
+que nos da el codigo de abajo, configuraremos con otros atributos */
+.sombra {
+  box-shadow: 7px 8px 5px 0px rgba(16, 15, 15, 0.61);
+  -webkit-box-shadow: 7px 8px 5px 0px rgba(16, 15, 15, 0.61);
+  -moz-box-shadow: 7px 8px 5px 0px rgba(16, 15, 15, 0.61);
+  background-color: var(--blanco);
+  padding: 2rem;
+  border-radius: 2rem;
+}
+
+@media (min-width: 768px) {
+  .boton {
+    width: auto;
+  }
+}
+
+.navegacion-principal a:hover {
+  /* Al poner el cursor encima */
+  background-color: var(--primario);
+  color: var(--gris);
+}
+
+.navegacion-principal a:visited {
+  /* Enlaces visitados */
+  color: rgb(250, 250, 3);
+}
+
+/* CORRECCIÓN 6: Eliminados los media queries de prueba con background-color azul.
+   Estos eran tests para verificar qué breakpoint estaba activo en pantalla,
+   pero al dejarse en producción sobreescriben el gradiente de fondo del body
+   en casi todas las resoluciones. Siempre eliminar este tipo de pruebas antes
+   de considerar el código como definitivo */
+
+/* Hero section */
+.hero {
+  background-image: url("../IMG/hero.jpg");
+  background-repeat: no-repeat;
+  background-size: 100% auto;       /* Hace que la imagen se ajuste al ancho del contenedor, manteniendo su proporción */        
+  background-position: center 15%;  /* Ajusta la posición de la imagen, en este caso se centra horizontalmente y se desplaza hacia abajo un 30% verticalmente */
+
+
+ /* background-position: center 15%;      /* Ajusta la posición de la imagen, en este caso se centra horizontalmente y se desplaza hacia abajo un 30% verticalmente */
+  /* background-size: cover;           Hace que la imagen ocupe todo el espacio del contenedor, sin importar su tamaño */
+ /* background-size: contain;           /* Hace que la imagen se ajuste al tamaño del contenedor, manteniendo su proporción */
+ /* background-position: center;        /* Centra la imagen dentro del contenedor */
+  height: 700px;
+
+  color: var(--oscuro);
+
+  /* Esta propiedad nos sirve para superponer elementos hijos 
+    en nuestro caso superponer la sombra dentro de la imagen hero, para 
+    ello usamos position relative (en el padre) y absolute en el hijo
+    para que el hijo sólo flote dentro de los limites del padre, en este 
+    caso es el .contenedor-hero*/
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+
+/* Bloque izquierdo: frase + h2 de servicios */
+.hero-izquierda {
+  display: flex;
+  flex-direction: column;       /* Frase arriba, h2 debajo */
+  gap: 12rem;
+  max-width: 100%;               /* Ocupa la mitad izquierda del hero */
+}
+
+/* Frase inspiracional */
+.hero-frase {
+  color: var(--blanco);
+  font-size: 4rem;
+  font-style: italic;
+  font-weight: 800;
+  margin: 0;
+  padding-left: 20%;       /* Empuja la frase hacia la mitad derecha, para que quede más cerca del h2 */
+  line-height: 1.5;
+}
+
+/* Autor de la cita en su propia línea */
+.hero-frase cite {
+  display: block;
+  font-size: 2.8rem;
+  font-style: italic;
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+
+/* h2 del hero alineado a la izquierda.
+   Necesita text-align: left porque el h2 global tiene text-align: center */
+.hero-titulo {
+  color: var(--blanco);
+  font-size: 3.8rem;
+  font-weight: bold;
+  text-align: center; /* Alinea el texto a la izquierda, pero solo si es necesario (en este caso sí lo es porque el h2 global tiene text-align: center) */
+  margin: 0;
+  padding-left: 5%;
+  padding-right: 5%;
+  line-height: 1.4;
+  padding-top: 1rem;
+}
+
+/* Ubicación reposicionada a la esquina inferior derecha */
+/* Ubicación centrada en la parte inferior, no en la esquina extrema */
+.ubicacion {
+  position: absolute;
+  bottom: 3rem;
+  left: 60%;                    /* Parte desde el centro */
+  transform: translateX(-50%);  /* Truco para centrar elementos absolutos */
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--blanco);
+}
+/* Texto "Quito, Ecuador" en blanco */
+.ubicacion p {
+  color: var(--blanco);
+  font-size: 2rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+
+
+
+/* Sección Sobre Mí */
+.sobre-mi {
+  padding: 4rem 0;
+}
+
+.sobre-mi h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 4rem;
+}
+
+.sobre-mi-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Texto ocupa más espacio que la imagen */
+  gap: 4rem;
+  align-items: center;
+}
+
+.sobre-mi-contenido p {
+  margin-bottom: 2rem; /* Más espacio entre párrafos */
+  line-height: 2.2; /* Más aireado */
+  text-align: justify;
+  font-size: 2.5rem; /* Ligeramente más grande que la opción 1 */
+  font-weight: 500; /* Un poco más grueso */
+  color: var(--texto-contenido); /* Gris muy oscuro */
+  letter-spacing: 0.3px; /* Pequeño espaciado entre letras */
+}
+
+.sobre-mi-imagen {
+  display: flex;
+  justify-content: center;
+}
+
+.sobre-mi-imagen img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive para tablets y móviles */
+@media (max-width: 768px) {
+  .sobre-mi-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .sobre-mi-imagen {
+    order: -1; /* Pone la imagen arriba en móviles */
+  }
+  
+}
+
+
+.contenedor-hero {
+  position: absolute;
+  background-color: rgb(0 0 0 / 42%);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  /* Frase y h2 centrados horizontalmente, con espacio desde arriba */
+  align-items: center;          /* Centra el contenido horizontalmente */
+  justify-content: flex-start;  /* Empieza desde arriba, no desde el centro */
+  padding-top: 5rem;            /* Baja el contenido desde el borde superior */
+  padding-left: 4%;            /* Empuja el contenido hacia la mitad derecha */
+  padding-right: 4%;
+  box-sizing: border-box;
+}
+
+/* Solo en pantallas grandes (desktop) el contenido 
+   se desplaza hacia la derecha de la imagen hero */
+@media (min-width: 1024px) {
+  .contenedor-hero {
+    padding-left: 50%;
+    padding-right: 0%;
+  }
+
+  .hero-frase {
+    font-size: 4rem;
+    padding-left: 20%;
+  }
+
+  .hero-titulo {
+    font-size: 3.8rem;
+  }
+
+  .ubicacion svg {
+  stroke: var(--texto-claro0);
+  }
+}
+
+
+/* Aquí se va aplicar la misma regla a ambos, por eso se pone coma (se selecciona
+al h2 y al p dentro de contenedor-hero) */
+
+.contenedor-hero h2,
+.contenedor-hero p {
+  color: var(--blanco);
+}
+
+
+/* width: 100%;
+    
+     background-size: cover;
+      background-position: center;
+    background-repeat: no-repeat;
+    position: relative; */
+
+
+    
+/* Clase Grid que abarca 3 sections */
+
+@media (min-width: 768px) {
+  .servicios {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1rem;   /* Agrega separacion en las columnas */
+  }
+
+  .ubicacion svg {
+  stroke: var(--texto-claro0);
+  }
+}
+
+
+/* Notese que la clase tiene selectores, por ejemplo en la segunda, 
+selecciona a todos los h3, y en la tercera, selecciona a la clase
+"servicio" y todas las clases "iconos" al mismo tiempo*/
+
+.servicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+}
+
+.servicio p {           
+  line-height: 2;         /* Espaciado entre lineas */   
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+
+.servicio h3 {
+  margin-bottom: 2rem;
+  font-size: 2.2rem;
+
+}
+
+.servicio .iconos {
+  height: 15rem;
+  width: 15rem;
+  background-color: var(--primario);  /* En esta seccion se forma el circulo */
+  border-radius:  50%;                /* Hace que el div sea un circulo */
+  display: flex;                      /* Flexbox para centrar el icono */
+  justify-content: space-evenly;            /* Centrado horizontal */
+  align-items: center;                /* Bueno, con flexbox selecciona los iconos */
+                                     /* y se van centrando como vemos */
+}                  
+
+/* Variante triada: 2 íconos arriba, 1 centrado abajo formando triángulo.
+   Solo se aplica a servicios con 3 íconos (1 y 3).
+   flex-wrap: wrap permite que los íconos salten de línea cuando no caben */
+.iconos-triada {
+  flex-wrap: wrap;          /* CLAVE: permite que el 3er ícono baje a una nueva fila */
+  justify-content: center;  /* Centra los íconos horizontalmente */
+  align-content: center;    /* Centra las filas verticalmente dentro del círculo */
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+/* El último ícono (3ro) ocupa toda la fila para quedar centrado solo */
+.iconos-triada > svg:last-child {
+  flex: 0 0 100%;           /* Toma el 100% del ancho → fuerza una fila propia */
+  display: flex;
+  justify-content: center;  /* Centra el SVG dentro de esa fila completa */
+}
+
+
+/* CORRECCIÓN 5: Eliminado el espacio entre ".boton" y ":hover".
+   Con espacio → ".boton :hover" significa: cualquier elemento hijo del botón al hacer hover.
+   Sin espacio → ".boton:hover" significa: el botón mismo al hacer hover.
+   El espacio en CSS entre selectores siempre indica "descendiente de", nunca "el mismo elemento".
+   Además se agregó opacity como feedback visual al pasar el cursor */
+.boton:hover {
+  cursor: pointer;              /* Cambia el cursor al pasar sobre el boton */
+  opacity: 0.85;                /* Oscurece levemente el botón como feedback visual al hacer hover */
+}
+
+/* Todo lo que el boton tiene arriba (ver arriba) lo sigo requiriendo, pero en el caso que tambien se encuentre con la clase enviar (osea todo el div del formulario), aumentarlo a 100% */
+/*.enviar .boton {        SOLO ERA UN EJEMPLIO DE CLASE EN EL BOTON ENVIAR DEL DIV DEL BOTON FINAL
+  width: 100%;                   
+}/*/
+
+
+@media (min-width: 768px) {
+  .contenedor-campos {
+    display: grid;              /* Cambia a grid para pantallas más grandes */
+    grid-template-columns: repeat(2, 1fr);    /* Define dos columnas de igual tamaño */
+    gap: 2rem;
+  }
+} 
+
+/* ── Sección Mis Proyectos — Estilo 1: Tarjetas con acento ── */
+
+.proyectos {
+  padding: 4rem 0;
+}
+
+/* Nueva clase que reemplaza a "contenedor" solo para esta sección.
+   Más ancha que el max-width global de 120rem para dar más espacio
+   a las tarjetas sin afectar al resto del sitio */
+.proyectos-contenedor {
+  max-width: 160rem;    /* Más ancho que el contenedor global de 120rem */
+  margin: 0 auto;
+  padding: 4rem 3rem;   /* Padding lateral para que no pegue a los bordes */
+}
+
+/* Comparte el grid de 3 columnas con .servicios, 
+   pero como clase separada mantiene independencia de estilos */
+
+
+
+@media (min-width: 768px) {
+  .servicios,
+  .proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2rem;
+    row-gap: 2rem;     /* NUEVO: separa las filas cuando el grid se apila */
+  }
+}
+
+.proyecto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+  border-top: 0.5rem solid var(--secundario); /* Acento de color arriba */
+  background-color: var(--blanco);
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  gap: 2rem;
+  /* Necesario para que margin-top: auto funcione en el botón.
+   justify-content: space-between interferiría, así que usamos
+   el truco de margin-top en el botón directamente */
+  justify-content: flex-start;
+}
+
+.proyecto h3 {
+  font-size: 4rem;
+  text-align: center;
+  color: var(--oscuro);
+  margin: 0;
+}
+
+
+/* Descripción corta del proyecto, entre el título y el botón */
+.proyecto-descripcion {
+  color: var(--texto-contenido);   
+  /* min-height reserva siempre el mismo espacio para la descripción,
+     sin importar cuántas líneas tenga. Así la imagen siempre empieza
+     a la misma altura en las tres tarjetas */
+  min-height: 31.5rem;    /* Ajusta este valor hasta que la primera tarjeta marque el nivel */        /* Gris claro, más suave que el blanco puro para no competir con el título */
+  font-size: 2.7rem;
+  text-align: justify;
+  font-weight: low;
+  line-height: 1.7;         /* Espaciado entre líneas para mejor lectura */
+  margin-top: 19px;                /* El gap del .proyecto ya maneja el espacio, no necesita margen extra */
+  /* Mueve el párrafo de la segunda tarjeta hacia abajo para alinearlo
+   con las otras dos. Solo afecta al <p> dentro del segundo .proyecto */
+
+}
+
+
+/* Contenedor de la imagen de vista previa del proyecto */
+.proyecto-imagen-contenedor {
+  width: 100%;
+  overflow: hidden;
+
+  /* Borde especial: doble línea con color secundario del portafolio,
+     crea un efecto de marco elegante alrededor de la imagen */
+  border: 3px solid var(--secundario);
+  outline: 2px solid var(--primario);   /* Segunda línea en amarillo */
+  outline-offset: -6px;                 /* La segunda línea queda dentro del borde */
+  border-radius: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+/* La imagen ocupa todo el ancho del contenedor sin deformarse */
+.proyecto-imagen {
+  width: 100%;
+  height: 30rem;                        /* Altura fija para que las 3 tarjetas sean iguales */
+  object-fit: cover;                    /* Recorta la imagen manteniendo proporciones */
+  object-position: top;                 /* Muestra la parte superior de la captura */
+  display: block;
+  transition: transform 0.4s ease;      /* Prepara la animación del hover */
+  border-radius: 0.6rem;
+}
+
+/* Al pasar el cursor, la imagen hace un zoom suave */
+.proyecto-imagen:hover {
+  transform: scale(1.05);
+}
+
+
+
+.proyectos-grid .proyecto:nth-child(2) p {
+  margin-top: 3rem; /* Ajusta este valor hasta que quede alineado visualmente */
+}
+
+
+.boton-proyecto {
+  background-color: var(--secundario);
+  color: var(--blanco);
+  padding: 1rem 2.5rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  /* transition: anima el cambio de color y el movimiento al hacer hover,
+     en lugar de cambiar de golpe */
+  margin-top: auto; /* Empuja el botón al fondo de la tarjeta sin importar cuánto texto haya arriba */
+}
+
+.boton-proyecto:hover {
+  background-color: var(--primario);
+  color: var(--oscuro);
+  transform: translateY(-3px); /* Sube levemente el botón al pasar el cursor */
+}
+
+
+/* ── Sección Contacto rediseñada ── */
+
+.contacto-seccion {
+  padding: 4rem 2rem;
+}
+
+.contacto-seccion h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 4rem;
+  color: var(--oscuro); /* Título en color secundario para destacar la sección */
+}
+
+/* Caja principal: formulario a la izquierda, info a la derecha.
+   En móvil se apila verticalmente (1 columna), en desktop se divide 2fr/1fr
+   igual que lo hace Diego Llanos con su grid-template-columns: 2fr 1fr */
+.contacto-caja {
+  display: grid;
+  grid-template-columns: 1fr;   /* Móvil: una columna */
+  border: 2px solid var(--secundario);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 20px 3px rgba(0, 151, 167, 0.3); /* Sombra en color secundario del portafolio */
+  max-width: 100rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .contacto-caja {
+    grid-template-columns: 2fr 1fr; /* Desktop: formulario más ancho que el panel info */
+  }
+}
+
+/* Formulario de contacto en grid de 2 columnas para los campos */
+.contacto-formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos campos por fila */
+  gap: 1.5rem;
+  padding: 3rem 2.5rem;
+  background-color: var(--blanco);
+}
+
+@media (max-width: 768px) {
+  .contacto-formulario {
+    grid-template-columns: 1fr; /* En móvil, una columna */
+  }
+}
+
+/* Cada campo: label encima, input abajo */
+.contacto-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Los elementos que deben ocupar las 2 columnas del grid */
+.contacto-campo--completo {
+  grid-column: 1 / 3; /* Ocupa ambas columnas, igual que aprendiste con nth-child */
+}
+
+@media (max-width: 768px) {
+  .contacto-campo--completo {
+    grid-column: 1; /* En móvil vuelve a una columna */
+  }
+}
+
+.contacto-campo label {
+  font-size: 2.3rem;
+  font-weight: bold;
+  color: var(--oscuro);
+}
+
+/* Asterisco rojo en campos requeridos — técnica de Diego Llanos */
+.contacto-requerido {
+  color: var(--secundario);
+  font-weight: bold;
+}
+
+/* Estilo de los inputs: solo borde inferior visible, sin caja cuadrada
+   Este estilo minimalista de "línea" es más moderno que el cuadro relleno */
+.contacto-campo input,
+.contacto-campo textarea {
+  border: none;
+  border-bottom: 2px solid var(--secundario);
+  outline: none;
+  padding: 1rem 0.5rem;
+  font-size: 1.7rem;
+  font-family: "Krub", sans-serif;
+  color: var(--oscuro);
+  background: transparent;
+  transition: border-color 0.3s ease; /* Anima el cambio de color al enfocar */
+}
+
+.contacto-campo input:focus,
+.contacto-campo textarea:focus {
+  border-bottom-color: var(--primario); /* Cambia a amarillo al escribir en el campo */
+}
+
+.contacto-campo textarea {
+  resize: vertical;
+  min-height: 10rem;
+}
+
+/* Contenedor del botón alineado a la derecha */
+.contacto-boton-contenedor {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Botón de envío con estilo coherente con el resto del portafolio */
+.contacto-boton {
+  background-color: var(--secundario);
+  color: var(--blanco);
+  border: none;
+  padding: 1.2rem 4rem;
+  font-size: 2.3rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-family: "Krub", sans-serif;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.contacto-boton:hover {
+  background-color: var(--primario);
+  color: var(--oscuro);
+  transform: translateY(-2px); /* Sube levemente al pasar el cursor */
+}
+
+/* Panel derecho: información y redes sociales */
+.contacto-info {
+  background-color: var(--secundario); /* Fondo en color secundario del portafolio */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  gap: 2rem;
+  text-align: center;
+}
+
+.contacto-info-titulo {
+  font-size: 2.6rem;
+  font-weight: bold;
+  font-style: italic;
+  color: var(--blanco);
+  margin: 0;
+}
+
+.contacto-info-texto {
+  font-size: 1.9rem;
+  color: var(--blanco);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Contenedor de los tres íconos de redes sociales */
+.contacto-iconos {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+/* Cada ícono: círculo con borde blanco, igual que hace Diego */
+.contacto-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 7rem;
+  height: 7rem;
+  border: 2px solid var(--blanco);
+  border-radius: 50%; /* Forma circular */
+  color: var(--blanco);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contacto-icono svg {
+  width: 3rem;
+  height: 3rem;
+  stroke: var(--blanco); /* El ícono SVG hereda el color blanco */
+}
+
+.contacto-icono:hover {
+  background-color: var(--primario); /* Al hover se llena de amarillo */
+  border-color: var(--primario);
+}
+
+.contacto-icono:hover svg {
+  stroke: var(--oscuro); /* El ícono se oscurece sobre el fondo amarillo */
+}
+
+/* Nombre de usuario al pie del panel */
+.contacto-usuario {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--blanco);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ── Indicador de puntos lateral — Scroll Opción 3 ──
+   Los puntos se posicionan fijos en la derecha de la pantalla.
+   position: fixed los mantiene visibles mientras el usuario hace scroll.
+   Cada punto corresponde a una sección del portafolio */
+.scroll-puntos {
+  position: fixed;           /* Fijo en pantalla, no se mueve con el scroll */
+  right: 1.5rem;             /* Pegado al borde derecho */
+  top: 50%;                  /* Centrado verticalmente */
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 999;              /* Por encima de todo el contenido */
+}
+
+.scroll-punto {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;        /* Forma circular */
+  background-color: var(--gris);
+  border: 2px solid var(--blanco);
+  cursor: pointer;           /* Indica que es clicable */
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Punto activo: más grande y con color secundario del portafolio */
+.scroll-punto.activo {
+  background-color: var(--secundario);
+  transform: scale(1.5);     /* Crece levemente para destacar la sección actual */
+  border-color: var(--secundario);
+}
+
+.scroll-punto:hover {
+  background-color: var(--primario); /* Amarillo al pasar el cursor */
+  border-color: var(--primario);
+}
+
+
+/* ── Responsive Hero — Móviles 360px y 390px ── */
+@media (max-width: 480px) {
+
+  /* Hero: altura adaptada, la imagen cubre bien en móvil */
+  .hero {
+    height: 55vh;                /* Se adapta a cada pantalla en vez de fijo 700px */
+    background-size: cover;      /* La imagen llena el ancho sin quedar cortada */
+    background-position: center 20%;
+  }
+
+  /* Quita el padding-left del 50% que aplasta el texto en 360px.
+     En desktop necesitaba el 50% para posicionar el texto a la derecha.
+     En móvil el texto ocupa todo el ancho */
+  .contenedor-hero {
+    padding-left: 4%;
+    padding-right: 4%;
+    padding-top: 1.5rem;
+    justify-content: space-between; /* Frase arriba, habilidades abajo */
+    align-items: flex-start;
+  }
+
+  /* Reduce el gap enorme de 12rem que empujaba el h2 fuera del hero */
+  .hero-izquierda {
+    gap: 2rem;
+    max-width: 100%;
+  }
+
+  /* Frase: tamaño legible en móvil */
+  .hero-frase {
+    font-size: 2rem;
+    padding-left: 0;    /* Quita el padding-left: 20% que la empujaba fuera */
+    font-weight: 700;
+  }
+
+  .hero-frase cite {
+    font-size: 2rem;
+  }
+
+  /* Habilidades: texto más compacto */
+  .hero-titulo {
+    font-size: 2rem;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  /* Ubicación: reposicionada en la parte inferior del hero */
+  .ubicacion {
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .ubicacion svg {
+    width: 20px;       /* Ícono más pequeño en móvil */
+    height: 20px;
+    stroke: var(--texto-claro0);
+  }
+
+  .ubicacion p {
+    font-size: 2rem;
+    margin: 0;
+  }
+
+  /* Sobre mí: agrega padding lateral para que el texto respire
+     El 0 en los lados hacía que el texto tocara el borde de la pantalla */
+  .sobre-mi {
+    padding: 3rem 2rem;    /* 2rem a cada lado = 20px de margen lateral */
+  }
+
+  .sobre-mi-grid {
+    grid-template-columns: 1fr;   /* En móvil: columna única, imagen arriba, texto abajo */
+    gap: 2rem;
+  }
+
+  .sobre-mi-imagen img {
+    max-width: 200px;             /* Imagen más pequeña en móvil */
+  }
+
+  .sobre-mi-contenido p {
+    font-size: 1.8rem;            /* Texto más compacto en móvil */
+    line-height: 1.8;
+  }
+
+  /* Puntos de navegación: más alejados del borde en móvil
+     para no solaparse con el texto */
+  .scroll-puntos {
+    right: 0.5rem;               /* Antes 1.5rem, ahora más pegado al borde */
+  }
+
+  .scroll-punto {
+    width: 0.7rem;               /* Puntos más pequeños en móvil */
+    height: 0.7rem;
+  }
+
+}
+
+
+
+/* Footer */
+
+.footer {
+  background-color: var(--oscuro);
+  color: var(--blanco);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 3rem;
+}
+
+
+

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CORRECCIÓN 1: Título cambiado de "Document" a uno descriptivo.
+         El título es lo primero que Google indexa y lo que aparece en la pestaña del navegador -->
+    <title>Henry Quimbiulco Carrión - Ing. Desarrollo Web</title>
+
+    <link rel="preload" href="CSS/normalice.css" as="style" />
+
+    <!-- el archivo normalize.css ayuda a estandarizar estilos entre navegadores  -->
+
+    <link rel="stylesheet" href="CSS/normalice.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- fuente de google fonts, ver bien como poner -->
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Krub:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="CSS/styles.css" as="style" />
+    <link href="CSS/styles.css" rel="stylesheet" />
+    <script src="JS/script.js" defer></script>
+
+  </head>
+
+  <body>
+    
+
+    <!-- INDICADOR DE PUNTOS LATERAL — Scroll profesional opción 3
+     Cada punto corresponde a una sección. JS los activa según la posición del scroll.
+     El atributo data-seccion vincula cada punto con su sección objetivo -->
+  <!-- INDICADOR DE PUNTOS LATERAL — 5 secciones principales -->
+<nav class="scroll-puntos" aria-label="Navegación por secciones">
+  <button class="scroll-punto activo" data-seccion="hero" title="Inicio"></button>
+  <button class="scroll-punto" data-seccion="sobre-mi" title="Sobre mí"></button>
+  <button class="scroll-punto" data-seccion="proyectos" title="Proyectos"></button>
+  <button class="scroll-punto" data-seccion="servicios" title="Servicios"></button>
+  <button class="scroll-punto" data-seccion="footer" title="Contacto"></button>
+</nav>
+    
+    <header>
+  <h1 class="titulo">Henry Quimbiulco Carrión <span> Ing. </span></h1>
+
+  <!-- Botón dark mode: igual al de Diego pero con SVGs en vez de imágenes JPG.
+       La clase "activo" indica el estado actual. JS la agrega/quita al hacer clic.
+       Cuando está "activo" → modo claro (muestra sol). Sin "activo" → modo oscuro (muestra luna) -->
+  <button class="btn-darkmode activo" id="btnDarkMode" title="Cambiar modo claro/oscuro">
+    <!-- Ícono luna — visible en modo claro, se oculta en modo oscuro -->
+    <span class="btn-darkmode__luna">
+  <img class="btn-darkmode__img" src="IMG/moon.jpg" alt="Modo oscuro">
+</span>
+
+<!-- Sol: imagen JPG  -->
+<span class="btn-darkmode__sol">
+  <img class="btn-darkmode__img" src="IMG/sun.jpg" alt="Modo claro">
+</span>
+  </button>
+
+</header>
+
+    <div class="nav-bg">
+      <!-- Dos clases en un mismo elemento, abarca todo eso -->
+      <nav class="navegacion-principal contenedor">
+
+        <!-- CORRECCIÓN 3: Eliminados los separadores "|" del HTML.
+             Los separadores visuales pertenecen al CSS, no al HTML.
+             El "|" en HTML es leído en voz alta por lectores de pantalla,
+             lo cual es confuso para personas con discapacidad visual.
+             Ahora el espaciado entre enlaces se maneja con justify-content en CSS -->
+        <a href="#servicios"> Mis servicios</a>
+        <a href="#proyectos"> Mis proyectos</a>
+        <a href="#contacto"> Contacto </a>
+
+      </nav>  
+    </div>
+
+    <section class="hero" id="hero">
+      <div class="contenedor-hero">
+         <!-- Bloque izquierdo: frase + título de servicios -->
+    <div class="hero-izquierda">
+
+      <!-- Frase inspiracional. blockquote es la etiqueta semántica correcta para citas -->
+      <blockquote class="hero-frase">
+        "El trabajo es la vocación del hombre".
+        <cite>Francisco I</cite>
+      </blockquote>
+
+      <!-- Nuevo h2 alineado a la izquierda, reemplaza al h2 centrado anterior -->
+      <h2 class="hero-titulo">Desarrollo web Frontend - Fundamentos de Redes - Soporte TI - Soluciones de IA con Python</h2>
+
+    </div>
+
+    <!-- La ubicación se mueve a la esquina inferior derecha con CSS -->
+        <div class="ubicacion">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000000"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+            <path d="M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0" />
+            <path d="M12 2l0 2" />
+            <path d="M12 20l0 2" />
+            <path d="M20 12l2 0" />
+            <path d="M2 12l2 0" />
+          </svg>
+
+          <p>Quito, Ecuador</p>
+        </div>
+
+        <!-- CORRECCIÓN 4: Eliminado el "|" suelto después del botón.
+             Era un residuo sin función que generaba ruido visual y semántico -->
+       
+
+      </div>
+    </section>
+
+<!-- NUEVA SECCIÓN: SOBRE MÍ -->
+    <section class="sobre-mi contenedor" id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <div class="sobre-mi-grid">
+        <div class="sobre-mi-contenido">
+          <p>
+            “Soy Henry David Quimbiulco Carrión, estudiante de Tecnologías de la Información 
+            con enfoque en soluciones de desarrollo web, especialización Frontend, además de
+             ofrecer Soporte TI. Actualmente fortalezco mis competencias en frontend, redes Cisco,
+              modelado de datos, desarrollo backend y automatización con Python, para construir 
+              soluciones funcionales, escalables y orientadas a necesidades reales de negocio.”
+          </p>
+        
+        </div>
+        <div class="sobre-mi-imagen">
+          <img src="IMG/2121.jpg" alt="Henry Quimbiulco Carrión">
+        </div>
+      </div>
+    </section>
+    <!-- FIN SOBRE MÍ -->
+
+    <!-- SECCIÓN: MIS PROYECTOS -->
+<!-- id="proyectos" vincula el enlace href="#proyectos" del nav -->
+<section class="proyectos proyectos-contenedor" id="proyectos">
+  <h2>Mis proyectos</h2>
+
+  <div class="proyectos-grid">
+
+  <div class="proyecto">
+    <h3>Encriptador de texto</h3>
+    <!-- CORRECCIÓN: p cerrado antes del div. Un div no puede vivir dentro de un p -->
+    <p class="proyecto-descripcion">
+      Herramienta web para encriptar y desencriptar texto mediante 
+      sustitución de caracteres, con validación de entrada y función 
+      de copiado rápido del resultado. Tecnologías: HTML5, CSS3, JavaScript.
+    </p>
+    <!-- div e img ahora están FUERA del p, correctamente estructurados -->
+    <div class="proyecto-imagen-contenedor">
+      <img 
+        src="IMG/encriptador.png" 
+        alt="Vista previa del Encriptador de texto"
+        class="proyecto-imagen"
+      />
+    </div>
+    <a class="boton-proyecto" href="https://hdquimbiulco.github.io/encriptador-217/" target="_blank">
+      Ver en GitHub
+    </a>
+  </div>
+
+  <div class="proyecto">
+    <h3>Amigo Secreto</h3>
+    <p class="proyecto-descripcion">
+      Aplicación interactiva para gestionar listas de participantes 
+      y realizar el sorteo aleatorio de amigo secreto, con validaciones 
+      de entrada de datos.
+    </p>
+    <div class="proyecto-imagen-contenedor">
+      <img 
+        src="IMG/amigo.png" 
+        alt="Vista previa del Amigo Secreto"
+        class="proyecto-imagen"
+      />
+    </div>
+    <a class="boton-proyecto" href="https://hdquimbiulco.github.io/amigosecreto27/" target="_blank">
+      Ver en GitHub
+    </a>
+  </div>
+
+  <div class="proyecto">
+    <h3>Frontend Store</h3>
+    <p class="proyecto-descripcion">
+      Tienda virtual de productos para desarrolladores frontend, con 
+      catálogo dinámico, navegación por categorías y carrito de compras 
+      funcional.
+    </p>
+    <div class="proyecto-imagen-contenedor">
+      <img 
+        src="IMG/frontend.png" 
+        alt="Vista previa del sitio Frontend Store"
+        class="proyecto-imagen"
+      />
+    </div>
+    <a class="boton-proyecto" target="_blank">
+      Ver en GitHub
+    </a>
+  </div>
+
+</div>
+
+  </div>
+</section>
+<!-- FIN PROYECTOS -->
+ 
+
+    <!-- CORRECCIÓN 7: Agregado id="servicios" para que el enlace href="#servicios"
+         del nav funcione correctamente. Sin este id, el clic en "Mis servicios"
+         no lleva a ningún lugar. Regla: cada href="#algo" necesita un id="algo" en la página -->
+    <main class="contenedor sombra" id="servicios">
+      <h2>Mis servicios</h2>
+
+      <!-- Clase que abarca las 3 secciones -->
+
+      <div class="servicios">
+        <section class="servicio">  
+          <h3>Desarrollo Web Front-end</h3>
+          <div class="iconos iconos-triada">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000000"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"
+            />
+            <path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+            <path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+            <path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+          </svg>
+
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-file-type-html">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+            <path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4" />
+            <path d="M2 21v-6" /><path d="M5 15v6" />
+            <path d="M2 18h3" /><path d="M20 15v6h2" />
+            <path d="M13 21v-6l2 3l2 -3v6" />
+            <path d="M7.5 15h3" /><path d="M9 15v6" />
+          </svg>
+
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-css3">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M20 4l-2 14.5l-6 2l-6 -2l-2 -14.5l16 0" />
+            <path d="M8.5 8h7l-4.5 4h4l-.5 3.5l-2.5 .75l-2.5 -.75l-.1 -.5" />
+          </svg>
+
+      
+          </div> 
+          <p>Desarrollo de sitios web modernos, responsivos y optimizados
+           para SEO, aplicando HTML5, CSS3 y JavaScript con enfoque en 
+           experiencia de usuario y buenas prácticas de accesibilidad.</p>
+        </section>
+
+        <section class="servicio">  
+          <h3>Soporte TI</h3>
+          <div class="iconos"> 
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-headset"><path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M4 14v-3a8 8 0 1 1 16 0v3" />
+              <path d="M18 19c0 1.657 -2.686 3 -6 3" />
+              <path d="M4 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3" />
+              <path d="M15 14a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2v-3" />
+            </svg>
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-settings">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" />
+              <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+            </svg>
+
+          
+          </div>
+          <p>Diagnóstico y resolución de incidencias técnicas de hardware 
+          y software, instalación de equipos, configuración de periféricos 
+          y atención al usuario final en entornos empresariales.</p>
+        </section>
+
+        <section class="servicio">
+          <h3>Sistemas informáticos</h3>
+
+          <!-- Íconos SVG, se descargan de heroicons.com etc -->
+          <div class="iconos iconos-triada">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000000"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M6 10.5l1.436 -4c.318 -.876 .728 -1.302 1.359 -1.302c.219 0 1.054 .365 1.88 .583c.825 .219 .733 -.329 .908 -.487c.176 -.158 .355 -.294 .61 -.294c.242 0 .553 .048 1.692 .448c.759 .267 1.493 .574 2.204 .922c1.175 .582 1.426 .913 1.595 1.507l.816 4.623c2.086 .898 3.5 2.357 3.5 3.682c0 1.685 -1.2 3.818 -5.957 3.818c-6.206 0 -14.043 -4.042 -14.043 -7.32c0 -1.044 1.333 -1.77 4 -2.18z"
+            />
+            <path d="M6 10.5c0 .969 4.39 3.5 9.5 3.5c1.314 0 3 .063 3 -1.5" />
+          </svg>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000000"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M17.8 20l-12 -1.5c-1 -.1 -1.8 -.9 -1.8 -1.9v-9.2c0 -1 .8 -1.8 1.8 -1.9l12 -1.5c1.2 -.1 2.2 .8 2.2 1.9v12.1c0 1.2 -1.1 2.1 -2.2 1.9z"
+            />
+            <path d="M12 5l0 14" />
+            <path d="M4 12l16 0" />
+          </svg>
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000000"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 20h7" />
+            <path d="M14 20h7" />
+            <path d="M10 20a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+            <path d="M12 16v2" />
+            <path
+              d="M8 16.004h-1.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-2.535"
+            />
+          </svg>
+          </div>
+          <p>Administración e implementación de sistemas informáticos, 
+          gestión de redes locales, configuración de servidores y 
+          mantenimiento de infraestructura tecnológica.</p>
+        </section>
+      </div>
+      <!-- Cierre servicios -->
+    </main>
+
+
+    <!-- SECCIÓN CONTACTO REDISEÑADA -->
+<!-- Inspirada en el portafolio de Diego Llanos, adaptada al estilo de este portafolio -->
+<!-- El formulario usa FormSubmit para enviar mensajes al email sin necesitar backend -->
+<section id="contacto" class="contacto-seccion contenedor">
+  <h2>Contacto</h2>
+
+  <div class="contacto-caja">
+
+    <!-- Formulario izquierdo: campos de contacto -->
+    <!-- grid de 2 columnas: nombre+email en fila 1, teléfono+asunto en fila 2, mensaje y botón ocupan ambas columnas -->
+    <form 
+      id="formularioContacto" 
+      class="contacto-formulario" 
+      action="https://formsubmit.co/lausdeoetmariae@gmail.com" 
+      method="POST"
+    >
+      <!-- Campo oculto: desactiva el captcha de FormSubmit -->
+      <input type="hidden" name="_captcha" value="false">
+      <!-- Redirige al usuario de vuelta a tu portafolio después de enviar -->
+      <!-- Cuando tu sitio esté publicado, cambia esto por tu URL real -->
+      <input type="hidden" name="_next" value="http://127.0.0.1:5500/index.html?enviado=true">
+
+<!-- Manda un email automático al cliente confirmando que recibiste su mensaje -->
+ <!-- <input type="hidden" name="_autoresponse" value="Gracias por contactarme, te responderé pronto.">
+
+
+      <!-- CORRECCIÓN 2 aplicada: todos los labels tienen for="" vinculado al id="" del input -->
+
+      <div class="contacto-campo">
+        <label for="contacto-nombre">Nombre <span class="contacto-requerido">*</span></label>
+        <input 
+          type="text" 
+          id="contacto-nombre" 
+          name="name" 
+          placeholder="Nombre y Apellido" 
+          required
+        />
+      </div>
+
+      <div class="contacto-campo">
+        <label for="contacto-email">Email <span class="contacto-requerido">*</span></label>
+        <input 
+          type="email" 
+          id="contacto-email" 
+          name="email" 
+          placeholder="email@contacto.com" 
+          required
+        />
+      </div>
+
+      <div class="contacto-campo">
+        <label for="contacto-telefono">Teléfono</label>
+        <!-- type="tel" acepta formato internacional como +593 99 123 4567 -->
+        <input 
+          type="tel" 
+          id="contacto-telefono" 
+          name="phone" 
+          placeholder="+593 99 123 4567"
+        />
+      </div>
+
+      <div class="contacto-campo">
+        <label for="contacto-asunto">Asunto <span class="contacto-requerido">*</span></label>
+        <input 
+          type="text" 
+          id="contacto-asunto" 
+          name="subject" 
+          placeholder="Asunto..." 
+          required
+        />
+      </div>
+
+      <!-- El textarea y el botón ocupan las 2 columnas del grid gracias a grid-column: 1 / 3 en el CSS -->
+      <div class="contacto-campo contacto-campo--completo">
+        <label for="contacto-mensaje">Mensaje</label>
+        <textarea 
+          id="contacto-mensaje" 
+          name="message" 
+          placeholder="Escribe tu mensaje aquí..."
+          rows="4"
+        ></textarea>
+      </div>
+
+      <div class="contacto-campo--completo contacto-boton-contenedor">
+        <button type="submit" class="contacto-boton" id="btnEnviar">Enviar</button>
+      </div>
+
+    </form>
+
+    <!-- Panel derecho: información de contacto y redes sociales -->
+    <!-- Separado del formulario para poder estilizarlo independientemente -->
+    <div class="contacto-info">
+      <p class="contacto-info-titulo">¿Quieres contactarme?</p>
+      <p class="contacto-info-texto">
+        Completa el formulario y te contactaré lo antes posible.<br>
+        O puedes escribirme directamente por WhatsApp o LinkedIn.
+      </p>
+
+      <!-- Íconos de redes sociales: WhatsApp, Gmail y LinkedIn -->
+      <!-- Reemplaza los href con tus enlaces reales -->
+      <div class="contacto-iconos">
+
+        <!-- WhatsApp: reemplaza el número con el tuyo en formato internacional -->
+        <a 
+          class="contacto-icono" 
+          href="https://wa.me/593982196494" 
+          target="_blank"
+          title="Escríbeme por WhatsApp"
+        >
+          <!-- Ícono SVG de WhatsApp, no necesita librería externa -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+          </svg>
+        </a>
+
+        <!-- Gmail: reemplaza con tu email real -->
+        <a 
+          class="contacto-icono" 
+          href="mailto:enriquedavid217@gmail.com"
+          title="Envíame un email"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </a>
+
+        <!-- LinkedIn: reemplaza con tu perfil real -->
+        <a 
+          class="contacto-icono" 
+          href="https://www.linkedin.com/in/enrique-david-quimbiulco-carri%C3%B3n-ed/" 
+          target="_blank"
+          title="Conéctate en LinkedIn"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect width="4" height="12" x="2" y="9"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <!-- Nombre de usuario o firma personal -->
+      <!-- Logo de GitHub con enlace a tu perfil -->
+<!-- Reemplaza el href con la URL de tu perfil real de GitHub -->
+  <a 
+  class="contacto-icono contacto-github" 
+  href="https://github.com/Hdquimbiulco" 
+  target="_blank"
+  title="Ver mi perfil en GitHub"
+  >
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+    <path d="M9 18c-4.51 2-5-2-7-2"/>
+    </svg>
+  </a>
+
+    </div>
+
+  </div>
+</section>
+<!-- FIN CONTACTO -->
+    
+
+    <footer class="footer">
+      <p>Todos los derechos reservados. 2026-2027</p>
+    </footer>
+
+  <!-- Librería SweetAlert2 para mostrar mensajes bonitos al usuario -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </body>
+</html>
